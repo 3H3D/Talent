@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talent Submission — Ferwap Music Entertainment</title>
     <link rel="icon" type="image/jpeg" href="https://ferwap.com/Ferwap.jpeg">
-    <link rel="stylesheet" href="style.css">
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="98681b56-e768-4ba2-be02-112eac0b8308" type="text/javascript"></script>
+    <link rel="stylesheet" href="style.css?v=3">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMJVQNVLZD"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -35,59 +34,56 @@
         </div>
 
         <form id="talentForm" class="talent-form" action="https://formspree.io/f/xnppbdlz" method="POST">
-            <div class="form-row">
-                <div class="field">
-                    <label for="fullName">FULL NAME</label>
-                    <input type="text" id="fullName" name="fullName" placeholder="Legal Name" required>
-                </div>
-                <div class="field">
-                    <label for="stageName">ARTIST NAME</label>
-                    <input type="text" id="stageName" name="stageName" placeholder="Stage Name" required>
-                </div>
+            <div class="field">
+                <label for="fullName">FULL NAME</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Legal Name" required>
             </div>
 
-            <div class="form-row">
-                <div class="field">
-                    <label for="email">EMAIL ADDRESS</label>
-                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
-                </div>
-                <div class="field">
-                    <label for="phone">PHONE / WHATSAPP</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+62" required>
-                </div>
+            <div class="field">
+                <label for="stageName">ARTIST NAME</label>
+                <input type="text" id="stageName" name="stageName" placeholder="Stage Name" required>
             </div>
 
-            <div class="form-row">
-                <div class="field">
-                    <label for="role">PRIMARY ROLE</label>
-                    <select id="role" name="role" required>
-                        <option value="">-- Select Your Role --</option>
-                        <option value="solo_vocalist">Solo Vocalist</option>
-                        <option value="singer">Singer</option>
-                        <option value="songwriter">Songwriter</option>
-                        <option value="music_producer">Music Producer</option>
-                        <option value="beatmaker">Beatmaker</option>
-                        <option value="group">Group</option>
-                        <option value="duo">Duo</option>
-                        <option value="band">Band</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="genre">PRIMARY GENRE</label>
-                    <select id="genre" name="genre" required>
-                        <option value="">-- Select Your Genre --</option>
-                        <option value="pop">Pop</option>
-                        <option value="reggae">Reggae</option>
-                        <option value="hip_hop">Hip-Hop</option>
-                        <option value="rnb">R&amp;B</option>
-                        <option value="acoustic">Acoustic</option>
-                        <option value="rock">Rock</option>
-                        <option value="electronic">Electronic / EDM</option>
-                        <option value="folk_regional">Folk / Regional</option>
-                        <option value="other">Other</option>
-                    </select>
-                    <input type="text" id="customGenre" name="customGenre" class="custom-genre-input" placeholder="Specify your genre..." hidden>
-                </div>
+            <div class="field">
+                <label for="email">EMAIL ADDRESS</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="field">
+                <label for="phone">PHONE / WHATSAPP</label>
+                <input type="tel" id="phone" name="phone" placeholder="+62" required>
+            </div>
+
+            <div class="field">
+                <label for="role">PRIMARY ROLE</label>
+                <select id="role" name="role" required>
+                    <option value="">-- Select Your Role --</option>
+                    <option value="solo_vocalist">Solo Vocalist</option>
+                    <option value="singer">Singer</option>
+                    <option value="songwriter">Songwriter</option>
+                    <option value="music_producer">Music Producer</option>
+                    <option value="beatmaker">Beatmaker</option>
+                    <option value="group">Group</option>
+                    <option value="duo">Duo</option>
+                    <option value="band">Band</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="genre">PRIMARY GENRE</label>
+                <select id="genre" name="genre" required>
+                    <option value="">-- Select Your Genre --</option>
+                    <option value="pop">Pop</option>
+                    <option value="reggae">Reggae</option>
+                    <option value="hip_hop">Hip-Hop</option>
+                    <option value="rnb">R&amp;B</option>
+                    <option value="acoustic">Acoustic</option>
+                    <option value="rock">Rock</option>
+                    <option value="electronic">Electronic / EDM</option>
+                    <option value="folk_regional">Folk / Regional</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" id="customGenre" name="customGenre" class="custom-genre-input" placeholder="Specify your genre..." hidden>
             </div>
 
             <div class="field">
@@ -125,6 +121,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
