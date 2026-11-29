@@ -43,7 +43,7 @@ body {
 .site-header-inner {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 8px 20px;
+    padding: 12px 24px;
     display: flex;
     align-items: center;
 }
@@ -51,34 +51,35 @@ body {
 .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 14px;
     text-decoration: none;
     color: var(--text-white);
 }
 
 .brand-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
     object-fit: cover;
     background-color: var(--bg-black);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
     flex-shrink: 0;
 }
 
 .brand-meta {
     display: flex;
     flex-direction: column;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 .brand-name {
-    font-size: 0.78rem;
+    font-size: 1rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
 }
 
 .brand-sub {
-    font-size: 0.62rem;
+    font-size: 0.74rem;
     font-weight: 500;
     opacity: 0.92;
 }
@@ -366,6 +367,15 @@ body {
 }
 
 @media (max-width: 560px) {
+    .brand-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .brand-name {
+        font-size: 0.9rem;
+    }
+
     .form-row {
         grid-template-columns: 1fr;
     }
