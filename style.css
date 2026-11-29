@@ -1,187 +1,248 @@
-* {
+:root {
+    --bg-page: #000000;
+    --bg-card: #0a0a0d;
+    --bg-field: #121217;
+    --bg-field-focus: #17171e;
+    --border-subtle: #23232b;
+    --border-hover: #343440;
+    --accent: #e60000;
+    --accent-hover: #ff1a1a;
+    --accent-soft: rgba(230, 0, 0, 0.14);
+    --text-primary: #ffffff;
+    --text-secondary: #b4b4be;
+    --text-muted: #767682;
+    --radius-card: 14px;
+    --radius-control: 8px;
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: #07080a;
-    color: #111827;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 0;
     min-height: 100vh;
-    padding: 40px 15px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(230, 0, 0, 0.08), transparent 45%),
+        var(--bg-page);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 .page-wrapper {
-    width: 100%;
-    max-width: 720px;
-    display: flex;
-    flex-direction: column;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 36px 20px 44px;
 }
 
-/* 1. Logo Tetap Sejajar di Kiri */
+/* Header & Logo */
 .logo-section {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-    padding-left: 5px;
-}
-
-.brand-logo {
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background-color: #ffffff;
-    object-fit: cover;
-    border: 2px solid #ff0000;
-    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
 }
 
 .brand-subtext {
-    font-size: 14px;
+    font-size: 0.85rem;
     font-weight: 800;
     letter-spacing: 2px;
-    color: #ffffff;
+    color: var(--text-primary);
     text-transform: uppercase;
 }
 
-/* 2. KOTAK PERSEGI BESAR UTAMA: BERUBAH JADI PUTIH DENGAN TEKS HITAM */
+/* Kartu Formulir Utama */
 .form-container {
-    background-color: #ffffff; /* Latar kotak besar jadi putih */
-    width: 100%;
-    padding: 40px;
-    border-radius: 16px;
-    border: 1px solid #d1d5db;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 32px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 .header {
     text-align: center;
-    margin-bottom: 30px;
-    border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .header h1 {
-    color: #000000; /* Judul utama dalam kotak jadi hitam */
-    font-size: 22px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
+    margin: 0 0 6px;
+    font-size: 1.35rem;
     font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-primary);
 }
 
 .header p {
-    font-size: 13px;
-    color: #4b5563; /* Subteks abu-abu gelap */
-    margin-top: 6px;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* Baris & Kolom */
+.row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
 .form-group {
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.row .form-group {
+    margin-bottom: 0;
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 12px;
-    color: #1f2937; /* Label teks jadi hitam/abu gelap */
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--text-secondary);
 }
 
-/* Kolom input, select, textarea dengan latar putih/terang & teks hitam */
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 13px 15px;
-    background-color: #f9fafb; /* Latar kolom input sangat terang */
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    color: #000000;            /* Teks ketikan jadi hitam */
-    font-size: 14px;
-    outline: none;
-    transition: all 0.3s ease;
-}
-
-.form-group select option {
-    background-color: #ffffff;
-    color: #000000;
+    padding: 11px 14px;
+    background-color: var(--bg-field);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #9ca3af;
+    color: var(--text-muted);
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: var(--border-hover);
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #000000;
-    background-color: #ffffff;
-    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    outline: none;
+    background-color: var(--bg-field-focus);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.row {
-    display: flex;
-    gap: 18px;
+.form-group select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
 }
 
-.col {
-    flex: 1;
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
 }
 
-.note {
-    font-size: 11px;
-    color: #6b7280;
-    margin-top: 5px;
+.note,
+.field-hint {
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--text-muted);
 }
 
-/* 3. TOMBOL SUBMIT: Tetap Putih dengan Teks Hitam (atau kontras dengan kotak) */
+.custom-genre-input {
+    margin-top: 8px;
+}
+
+/* Status Submit */
+.form-status {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    border-radius: var(--radius-control);
+}
+
+.form-status.is-success {
+    padding: 11px 14px;
+    background-color: rgba(22, 163, 74, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #86efac;
+}
+
+.form-status.is-error {
+    padding: 11px 14px;
+    background-color: var(--accent-soft);
+    border: 1px solid rgba(230, 0, 0, 0.45);
+    color: #fca5a5;
+}
+
+/* Tombol Submit */
 .button-container {
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 .btn-submit {
     width: 100%;
-    padding: 16px;
-    background-color: #000000; /* Tombol jadi hitam agar kontras dengan kotak putih */
-    color: #ffffff;            /* Teks tombol jadi putih */
+    padding: 13px 20px;
+    background-color: var(--accent);
+    color: var(--text-primary);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
+    font-size: 0.84rem;
     font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
 }
 
-.btn-submit:hover {
-    background-color: #374151; 
+.btn-submit:hover:not(:disabled) {
+    background-color: var(--accent-hover);
     transform: translateY(-1px);
 }
 
-/* Footer & Responsif */
-.footer-text {
-    text-align: center;
-    font-size: 11px;
-    color: #4b5563;
-    margin-top: 25px;
-    letter-spacing: 0.5px;
+.btn-submit:active:not(:disabled) {
+    transform: translateY(0);
 }
 
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsif HP */
 @media (max-width: 600px) {
-    .form-container {
-        padding: 25px 15px;
+    .page-wrapper {
+        padding: 24px 14px 36px;
     }
+
+    .form-container {
+        padding: 22px 16px;
+        border-radius: 12px;
+    }
+
     .row {
-        gap: 12px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .header h1 {
+        font-size: 1.15rem;
     }
 }
