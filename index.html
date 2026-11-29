@@ -4,8 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talent Submission - Ferwap Music Entertainment</title>
-    <!-- Link to External CSS -->
+    <link rel="icon" type="image/jpeg" href="https://ferwap.com/Ferwap.jpeg">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .form-status {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            border-radius: 6px;
+        }
+        .form-status.is-success {
+            padding: 10px 14px;
+            background-color: rgba(22, 163, 74, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #86efac;
+        }
+        .form-status.is-error {
+            padding: 10px 14px;
+            background-color: rgba(230, 0, 0, 0.14);
+            border: 1px solid rgba(230, 0, 0, 0.45);
+            color: #fca5a5;
+        }
+        .custom-genre-input {
+            margin-top: 8px;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,7 +37,7 @@
     <!-- 1. BAGIAN LOGO TERPISAH DI ATAS -->
     <div class="logo-section">
         <a href="https://ferwap.com">
-        <img src="https://ferwap.com/Ferwap.jpeg" alt="Ferwap Music Logo" style="height: 90px; width: 90px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <img src="https://ferwap.com/Ferwap.jpeg" alt="Ferwap Music Logo" style="height: 90px; width: 90px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
         </a>
         <span class="brand-subtext">FERWAP MUSIC</span>
     </div>
@@ -23,12 +46,12 @@
     <div class="form-container">
         <div class="header">
             <h1>Ferwap Music Entertainment</h1>
-            <p>Talent Scouting & Demo Submission Portal</p>
+            <p>Talent Scouting &amp; Demo Submission Portal</p>
         </div>
 
         <!-- Form terhubung ke Formspree -->
         <form id="talentForm" action="https://formspree.io/f/xnppbdlz" method="POST">
-            
+
             <!-- Musician Information -->
             <div class="row">
                 <div class="col form-group">
@@ -44,7 +67,7 @@
             <div class="row">
                 <div class="col form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="email" required>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
                 </div>
                 <div class="col form-group">
                     <label for="phone">Phone / WhatsApp</label>
@@ -58,19 +81,31 @@
                     <label for="role">Primary Role</label>
                     <select id="role" name="role" required>
                         <option value="">-- Select Your Role --</option>
-                        <option value="solo_singer">Solo Vocalist</option>
-                        <option value="solo_singer">singer</option>
+                        <option value="solo_vocalist">Solo Vocalist</option>
+                        <option value="singer">Singer</option>
                         <option value="songwriter">Songwriter</option>
-                        <option value="producer">Music Producer</option>
-                         <option value="producer">Beatmaker</option>
-                        <option value="band_group">Group</option>
-                        <option value="band_group">Duo</option>
-                        <option value="band_group">Band</option>
+                        <option value="music_producer">Music Producer</option>
+                        <option value="beatmaker">Beatmaker</option>
+                        <option value="group">Group</option>
+                        <option value="duo">Duo</option>
+                        <option value="band">Band</option>
                     </select>
                 </div>
                 <div class="col form-group">
                     <label for="genre">Primary Genre</label>
-                    <input type="text" id="genre" name="genre" placeholder="Pop, Hip-Hop, R&B, Acoustic, etc." required>
+                    <select id="genre" name="genre" required>
+                        <option value="">-- Select Your Genre --</option>
+                        <option value="pop">Pop</option>
+                        <option value="reggae">Reggae</option>
+                        <option value="hip_hop">Hip-Hop</option>
+                        <option value="rnb">R&amp;B</option>
+                        <option value="acoustic">Acoustic</option>
+                        <option value="rock">Rock</option>
+                        <option value="electronic">Electronic / EDM</option>
+                        <option value="folk_regional">Folk / Regional</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" id="customGenre" name="customGenre" class="custom-genre-input" placeholder="Specify your genre..." hidden>
                 </div>
             </div>
 
@@ -84,7 +119,7 @@
             <!-- Social Media / Portfolio -->
             <div class="form-group">
                 <label for="socialMedia">Social Media</label>
-                <input type="text" id="socialMedia" name="socialMedia" placeholder="Instagram / Facebook ">
+                <input type="text" id="socialMedia" name="socialMedia" placeholder="Instagram / Facebook / YouTube">
             </div>
 
             <!-- Message / Short Bio -->
@@ -93,20 +128,23 @@
                 <textarea id="message" name="message" rows="4" placeholder="Tell us a little bit about yourself or the song you are submitting..."></textarea>
             </div>
 
+            <!-- Pesan Status Submit -->
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
             <!-- 3. BAGIAN TOMBOL SUBMIT TERPISAH DI DALAM/AKHIR FORM -->
             <div class="button-container">
-                <button type="submit" class="btn-submit">Submit Demo</button>
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Demo</button>
             </div>
         </form>
     </div>
 
-      <!-- Footer Resmi Label -->
+    <!-- Footer Resmi Label -->
     <footer style="margin-top: 60px; padding: 25px 0; border-top: 1px solid #1f293d; text-align: center; color: #6b7280; font-size: 0.85rem;">
         <p style="margin: 0 0 10px 0;">&copy; 2026 Ferwap Music Entertainment. All rights reserved.</p>
         <div>
-            <a href="https://ferwap.com/privacy" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Privacy Policy</a> | 
-            <a href="https://ferwap.com/terms" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Terms of Service</a> | 
-            <a href="https://ferwap.com/copyright" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">copyrightt</a>
+            <a href="https://ferwap.com/privacy" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Privacy Policy</a> |
+            <a href="https://ferwap.com/terms" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Terms of Service</a> |
+            <a href="https://ferwap.com/copyright" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Copyright</a>
         </div>
     </footer>
 </div>
