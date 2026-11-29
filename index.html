@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talent Submission — Ferwap Music Entertainment</title>
     <link rel="icon" type="image/jpeg" href="https://ferwap.com/Ferwap.jpeg">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=9">
     <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="98681b56-e768-4ba2-be02-112eac0b8308" type="text/javascript"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMJVQNVLZD"></script>
     <script>
@@ -28,103 +28,149 @@
         </div>
     </header>
 
-    <main class="main-stage">
-        <div class="portal-intro">
-            <h1>Talent Submission</h1>
-            <p>Access talent scouting &amp; demo submission for Ferwap Music Entertainment.</p>
+    <section class="split-layout">
+        <div class="split-left">
+            <div class="split-left-inner">
+                <h1>Talent Submission</h1>
+                <p>Access talent scouting &amp; demo submission for Ferwap Music Entertainment.</p>
+
+                <div class="badge-grid" aria-label="Genres & Formats">
+                    <div class="badge-tile">POP</div>
+                    <div class="badge-tile">REGGAE</div>
+                    <div class="badge-tile">HIP-HOP</div>
+                    <div class="badge-tile">R&amp;B</div>
+                    <div class="badge-tile">ACOUSTIC</div>
+                    <div class="badge-tile">ROCK</div>
+                    <div class="badge-tile">EDM</div>
+                    <div class="badge-tile">REGIONAL</div>
+                    <div class="badge-tile">SOLO</div>
+                    <div class="badge-tile">BAND</div>
+                </div>
+            </div>
         </div>
 
-        <form id="talentForm" class="talent-form" action="https://formspree.io/f/xnppbdlz" method="POST">
-            <div class="form-row">
-                <div class="field">
-                    <label for="fullName">FULL NAME</label>
-                    <input type="text" id="fullName" name="fullName" placeholder="Legal Name" required>
+        <div class="split-right">
+            <form id="talentForm" class="talent-form" action="https://formspree.io/f/xnppbdlz" method="POST">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="fullName">FULL NAME</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Legal Name" required>
+                    </div>
+                    <div class="field">
+                        <label for="stageName">ARTIST NAME</label>
+                        <input type="text" id="stageName" name="stageName" placeholder="Stage Name" required>
+                    </div>
                 </div>
-                <div class="field">
-                    <label for="stageName">ARTIST NAME</label>
-                    <input type="text" id="stageName" name="stageName" placeholder="Stage Name" required>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="phone">PHONE / WHATSAPP</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+62" required>
+                    </div>
                 </div>
-            </div>
 
-            <div class="form-row">
-                <div class="field">
-                    <label for="email">EMAIL ADDRESS</label>
-                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                <div class="form-row">
+                    <div class="field">
+                        <label for="role">PRIMARY ROLE</label>
+                        <select id="role" name="role" required>
+                            <option value="">-- Select Your Role --</option>
+                            <option value="solo_vocalist">Solo Vocalist</option>
+                            <option value="singer">Singer</option>
+                            <option value="songwriter">Songwriter</option>
+                            <option value="music_producer">Music Producer</option>
+                            <option value="beatmaker">Beatmaker</option>
+                            <option value="group">Group</option>
+                            <option value="duo">Duo</option>
+                            <option value="band">Band</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="genre">PRIMARY GENRE</label>
+                        <select id="genre" name="genre" required>
+                            <option value="">-- Select Your Genre --</option>
+                            <option value="pop">Pop</option>
+                            <option value="reggae">Reggae</option>
+                            <option value="hip_hop">Hip-Hop</option>
+                            <option value="rnb">R&amp;B</option>
+                            <option value="acoustic">Acoustic</option>
+                            <option value="rock">Rock</option>
+                            <option value="electronic">Electronic / EDM</option>
+                            <option value="folk_regional">Folk / Regional</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="text" id="customGenre" name="customGenre" class="custom-genre-input" placeholder="Specify your genre..." hidden>
+                    </div>
                 </div>
+
                 <div class="field">
-                    <label for="phone">PHONE / WHATSAPP</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+62" required>
+                    <label for="demoUrl">DEMO TRACK LINK</label>
+                    <input type="url" id="demoUrl" name="demoUrl" placeholder="Google Drive / Dropbox / SoundCloud" required>
+                    <span class="field-note">Please ensure link permissions are set to "Public / Anyone with the link".</span>
                 </div>
-            </div>
 
-            <div class="form-row">
                 <div class="field">
-                    <label for="role">PRIMARY ROLE</label>
-                    <select id="role" name="role" required>
-                        <option value="">-- Select Your Role --</option>
-                        <option value="solo_vocalist">Solo Vocalist</option>
-                        <option value="singer">Singer</option>
-                        <option value="songwriter">Songwriter</option>
-                        <option value="music_producer">Music Producer</option>
-                        <option value="beatmaker">Beatmaker</option>
-                        <option value="group">Group</option>
-                        <option value="duo">Duo</option>
-                        <option value="band">Band</option>
-                    </select>
+                    <label for="socialMedia">SOCIAL MEDIA</label>
+                    <input type="text" id="socialMedia" name="socialMedia" placeholder="Instagram / Facebook / YouTube">
                 </div>
+
                 <div class="field">
-                    <label for="genre">PRIMARY GENRE</label>
-                    <select id="genre" name="genre" required>
-                        <option value="">-- Select Your Genre --</option>
-                        <option value="pop">Pop</option>
-                        <option value="reggae">Reggae</option>
-                        <option value="hip_hop">Hip-Hop</option>
-                        <option value="rnb">R&amp;B</option>
-                        <option value="acoustic">Acoustic</option>
-                        <option value="rock">Rock</option>
-                        <option value="electronic">Electronic / EDM</option>
-                        <option value="folk_regional">Folk / Regional</option>
-                        <option value="other">Other</option>
-                    </select>
-                    <input type="text" id="customGenre" name="customGenre" class="custom-genre-input" placeholder="Specify your genre..." hidden>
+                    <label for="message">SHORT BIO</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us a little bit about yourself or the song you are submitting..."></textarea>
                 </div>
-            </div>
 
-            <div class="field">
-                <label for="demoUrl">DEMO TRACK LINK</label>
-                <input type="url" id="demoUrl" name="demoUrl" placeholder="Google Drive / Dropbox / SoundCloud" required>
-                <span class="field-note">Please ensure link permissions are set to "Public / Anyone with the link".</span>
-            </div>
+                <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
 
-            <div class="field">
-                <label for="socialMedia">SOCIAL MEDIA</label>
-                <input type="text" id="socialMedia" name="socialMedia" placeholder="Instagram / Facebook / YouTube">
-            </div>
-
-            <div class="field">
-                <label for="message">SHORT BIO</label>
-                <textarea id="message" name="message" rows="4" placeholder="Tell us a little bit about yourself or the song you are submitting..."></textarea>
-            </div>
-
-            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-
-            <button type="submit" class="btn-submit" id="submitBtn">Submit Demo</button>
-        </form>
-    </main>
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Demo</button>
+            </form>
+        </div>
+    </section>
 
     <footer class="site-footer">
-        <div class="site-footer-inner">
-            <p>&copy; 2026 Ferwap Music Entertainment. All Rights Reserved.</p>
-            <nav class="footer-links" aria-label="Legal and Support">
-                <a href="https://ferwap.com/privacy">Privacy Policy</a>
-                <span>|</span>
-                <a href="https://ferwap.com/terms">Terms of Service</a>
-                <span>|</span>
-                <a href="mailto:suport@ferwap.com">Support</a>
-            </nav>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-socials" aria-label="Social Media">
+                    <a href="https://instagram.com/ferwapmusic" target="_blank" rel="noopener noreferrer" class="social-badge">IG</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-badge">FB</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-badge">YT</a>
+                </div>
+                <div class="footer-right-meta">
+                    <span>&copy; 2026 Ferwap Music Entertainment. All Rights Reserved.</span>
+                    <select class="footer-select" aria-label="Language">
+                        <option value="en" selected>English</option>
+                        <option value="id">Bahasa Indonesia</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Portal</h4>
+                    <a href="#talentForm">Talent Submission</a>
+                    <a href="https://ferwap.com">Ferwap Music</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Label</h4>
+                    <a href="https://ferwap.com/about">About</a>
+                    <a href="https://ferwap.com/artists">Artists</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="https://ferwap.com/privacy">Privacy Policy</a>
+                    <a href="https://ferwap.com/terms">Terms of Service</a>
+                    <a href="https://ferwap.com/copyright">Copyright</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="mailto:suport@ferwap.com">Support</a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=9"></script>
 </body>
 </html>
