@@ -33,98 +33,62 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Header Gaya Platform Distribusi (TuneCore / DistroKid) */
+/* Header */
 .site-header {
     width: 100%;
     background-color: var(--bar-red);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .site-header-inner {
-    max-width: 1140px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 10px 24px;
+    padding: 8px 20px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
 }
 
 .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     text-decoration: none;
     color: var(--text-white);
 }
 
 .brand-logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
     object-fit: cover;
     background-color: var(--bg-black);
-    border: 1px solid rgba(255, 255, 255, 0.35);
     flex-shrink: 0;
 }
 
 .brand-meta {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    line-height: 1.1;
 }
 
 .brand-name {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 800;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 .brand-sub {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 500;
     opacity: 0.92;
-}
-
-.header-nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.nav-pill {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background-color: rgba(0, 0, 0, 0.24);
-    color: var(--text-white);
-}
-
-.nav-link {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-white);
-    text-decoration: none;
-    padding: 5px 11px;
-    border-radius: 5px;
-    background-color: rgba(0, 0, 0, 0.18);
-    transition: background-color 0.15s ease;
-}
-
-.nav-link:hover {
-    background-color: rgba(0, 0, 0, 0.34);
 }
 
 /* Main Form Stage */
 .main-stage {
     flex: 1;
     width: 100%;
-    max-width: 500px;
+    max-width: 480px;
     margin: 0 auto;
-    padding: 40px 20px 48px;
+    padding: 40px 20px 52px;
 }
 
 .portal-intro {
@@ -238,7 +202,7 @@ body {
 .btn-submit {
     margin-top: 4px;
     width: 100%;
-    padding: 10.5px 16px;
+    padding: 10px 16px;
     background-color: var(--btn-red);
     color: var(--text-white);
     border: none;
@@ -258,23 +222,22 @@ body {
     cursor: not-allowed;
 }
 
-/* Footer Gaya Platform Distribusi (TuneCore / DistroKid) */
+/* Footer */
 .site-footer {
     width: 100%;
     background-color: var(--bar-red);
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .site-footer-inner {
-    max-width: 1140px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 9px 24px;
+    padding: 7px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--text-white);
 }
 
@@ -298,14 +261,6 @@ body {
 }
 
 @media (max-width: 560px) {
-    .site-header-inner {
-        padding: 10px 16px;
-    }
-
-    .nav-pill {
-        display: none;
-    }
-
     .main-stage {
         max-width: 100%;
         padding: 30px 16px 40px;
@@ -318,6 +273,5 @@ body {
     .site-footer-inner {
         justify-content: center;
         text-align: center;
-        padding: 10px 16px;
     }
 }
