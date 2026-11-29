@@ -1,16 +1,14 @@
 :root {
     --bg-black: #000000;
-    --bg-step: #09090c;
-    --bar-red: #f01e1e;
+    --bar-red: #ee1c1c;
     --btn-red: #ff1e1e;
     --btn-red-hover: #e01212;
-    --input-bg: #f3f4f6;
+    --input-bg: #f4f5f7;
     --input-focus-bg: #ffffff;
-    --border-step: #1f1f26;
     --text-white: #ffffff;
     --text-muted: #9ca3af;
     --text-dark: #111827;
-    --radius-control: 6px;
+    --radius-control: 8px;
 }
 
 *,
@@ -24,7 +22,9 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-black);
+    background:
+        radial-gradient(circle at 50% 6%, rgba(255, 30, 30, 0.09), transparent 42%),
+        var(--bg-black);
     color: var(--text-white);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -33,62 +33,81 @@ body {
 /* Top Red Bar */
 .top-bar {
     width: 100%;
-    background-color: var(--bar-red);
-    padding: 12px 20px;
+    background: linear-gradient(90deg, #e01414 0%, var(--bar-red) 55%, #cf1111 100%);
+    padding: 11px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .top-bar-inner {
-    max-width: 1280px;
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .brand-badge {
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 11px;
     text-decoration: none;
     color: var(--text-white);
+    transition: opacity 0.18s ease;
+}
+
+.brand-badge:hover {
+    opacity: 0.92;
 }
 
 .brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
     object-fit: cover;
     background-color: var(--bg-black);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .brand-text {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
     line-height: 1.15;
 }
 
 .brand-text strong {
-    font-size: 0.76rem;
+    font-size: 0.82rem;
     font-weight: 800;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
 }
 
 .brand-text small {
-    font-size: 0.62rem;
+    font-size: 0.66rem;
     font-weight: 500;
-    opacity: 0.92;
+    opacity: 0.9;
+    letter-spacing: 0.03em;
 }
 
-/* Center Stage - Alur Tegak Bertingkat */
+.portal-pill {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--text-white);
+}
+
+/* Center Stage */
 .main-stage {
     flex: 1;
     width: 100%;
-    max-width: 520px;
+    max-width: 500px;
     margin: 0 auto;
-    padding: 44px 20px 60px;
+    padding: 46px 20px 60px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -96,17 +115,35 @@ body {
 
 .portal-intro {
     text-align: center;
-    margin-bottom: 32px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border-step);
+    margin-bottom: 30px;
+}
+
+.intro-tag {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ff4d4d;
+    margin-bottom: 8px;
 }
 
 .portal-intro h1 {
     margin: 0 0 8px;
-    font-size: 1.7rem;
+    font-size: 1.75rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--text-white);
+}
+
+.portal-intro h1::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 999px;
+    background-color: var(--btn-red);
 }
 
 .portal-intro p {
@@ -116,47 +153,45 @@ body {
     color: var(--text-muted);
 }
 
-/* Form Tegak Satu Kolom per Baris */
+/* Form Elements */
 .talent-form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
 }
 
 .form-row {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border-step);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
 }
 
 .field {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
 }
 
 .field label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #e5e7eb;
+    color: #d1d5db;
 }
 
 .field input,
 .field select,
 .field textarea {
     width: 100%;
-    padding: 11px 13px;
+    padding: 10.5px 13px;
     background-color: var(--input-bg);
     color: var(--text-dark);
     border: 1px solid transparent;
     border-radius: var(--radius-control);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-family: inherit;
-    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
 }
 
 .field input::placeholder,
@@ -169,16 +204,16 @@ body {
 .field textarea:focus {
     outline: none;
     background-color: var(--input-focus-bg);
-    box-shadow: 0 0 0 2px rgba(255, 30, 30, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 30, 30, 0.42);
 }
 
 .field textarea {
     resize: vertical;
-    min-height: 92px;
+    min-height: 88px;
 }
 
 .field-note {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
     line-height: 1.4;
 }
@@ -188,7 +223,7 @@ body {
 }
 
 .form-status {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     line-height: 1.45;
     border-radius: var(--radius-control);
 }
@@ -210,42 +245,52 @@ body {
 .btn-submit {
     margin-top: 6px;
     width: 100%;
-    padding: 12px 18px;
+    padding: 11.5px 18px;
     background-color: var(--btn-red);
     color: var(--text-white);
     border: none;
     border-radius: var(--radius-control);
     font-size: 0.86rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: background-color 0.18s ease;
+    box-shadow: 0 8px 22px rgba(255, 30, 30, 0.28);
+    transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
 }
 
 .btn-submit:hover:not(:disabled) {
     background-color: var(--btn-red-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(255, 30, 30, 0.36);
+}
+
+.btn-submit:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .btn-submit:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+    box-shadow: none;
 }
 
 /* Bottom Red Bar */
 .bottom-bar {
     width: 100%;
-    background-color: var(--bar-red);
-    padding: 7px 20px;
+    background: linear-gradient(90deg, #cf1111 0%, var(--bar-red) 50%, #cf1111 100%);
+    padding: 9px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .bottom-bar-inner {
-    max-width: 1280px;
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     color: var(--text-white);
 }
 
@@ -262,16 +307,30 @@ body {
 .footer-links a {
     color: var(--text-white);
     text-decoration: none;
+    transition: opacity 0.15s ease;
 }
 
 .footer-links a:hover {
+    opacity: 0.8;
     text-decoration: underline;
 }
 
 @media (max-width: 560px) {
+    .top-bar {
+        padding: 10px 16px;
+    }
+
+    .portal-pill {
+        display: none;
+    }
+
     .main-stage {
         max-width: 100%;
-        padding: 32px 16px 44px;
+        padding: 34px 16px 46px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
     }
 
     .bottom-bar-inner {
