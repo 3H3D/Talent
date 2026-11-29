@@ -3,82 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talent Submission - Ferwap Music Entertainment</title>
+    <title>Talent Submission — Ferwap Music Entertainment</title>
     <link rel="icon" type="image/jpeg" href="https://ferwap.com/Ferwap.jpeg">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .form-status {
-            margin-top: 12px;
-            font-size: 0.85rem;
-            line-height: 1.45;
-            border-radius: 6px;
-        }
-        .form-status.is-success {
-            padding: 10px 14px;
-            background-color: rgba(22, 163, 74, 0.14);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            color: #86efac;
-        }
-        .form-status.is-error {
-            padding: 10px 14px;
-            background-color: rgba(230, 0, 0, 0.14);
-            border: 1px solid rgba(230, 0, 0, 0.45);
-            color: #fca5a5;
-        }
-        .custom-genre-input {
-            margin-top: 8px;
-        }
-    </style>
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="98681b56-e768-4ba2-be02-112eac0b8308" type="text/javascript"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMJVQNVLZD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PMJVQNVLZD');
+    </script>
 </head>
 <body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="https://ferwap.com" class="brand-badge">
+                <img src="https://ferwap.com/Ferwap.jpeg" alt="Ferwap Music Logo" class="brand-mark">
+                <span class="brand-text">
+                    <strong>FERWAP MUSIC</strong>
+                    <small>Ferwap Group</small>
+                </span>
+            </a>
+        </div>
+    </header>
 
-<div class="page-wrapper">
-
-    <!-- 1. BAGIAN LOGO TERPISAH DI ATAS -->
-    <div class="logo-section">
-        <a href="https://ferwap.com">
-            <img src="https://ferwap.com/Ferwap.jpeg" alt="Ferwap Music Logo" style="height: 90px; width: 90px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
-        </a>
-        <span class="brand-subtext">FERWAP MUSIC</span>
-    </div>
-
-    <!-- 2. KOTAK FORMULIR UTAMA -->
-    <div class="form-container">
-        <div class="header">
-            <h1>Ferwap Music Entertainment</h1>
-            <p>Talent Scouting &amp; Demo Submission Portal</p>
+    <main class="main-stage">
+        <div class="portal-intro">
+            <h1>Talent Submission</h1>
+            <p>Access talent scouting &amp; demo submission for Ferwap Music Entertainment.</p>
         </div>
 
-        <!-- Form terhubung ke Formspree -->
-        <form id="talentForm" action="https://formspree.io/f/xnppbdlz" method="POST">
-
-            <!-- Musician Information -->
-            <div class="row">
-                <div class="col form-group">
-                    <label for="fullName">Full Name</label>
+        <form id="talentForm" class="talent-form" action="https://formspree.io/f/xnppbdlz" method="POST">
+            <div class="form-row">
+                <div class="field">
+                    <label for="fullName">FULL NAME</label>
                     <input type="text" id="fullName" name="fullName" placeholder="Legal Name" required>
                 </div>
-                <div class="col form-group">
-                    <label for="stageName">Artist Name</label>
+                <div class="field">
+                    <label for="stageName">ARTIST NAME</label>
                     <input type="text" id="stageName" name="stageName" placeholder="Stage Name" required>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col form-group">
-                    <label for="email">Email Address</label>
+            <div class="form-row">
+                <div class="field">
+                    <label for="email">EMAIL ADDRESS</label>
                     <input type="email" id="email" name="email" placeholder="name@example.com" required>
                 </div>
-                <div class="col form-group">
-                    <label for="phone">Phone / WhatsApp</label>
+                <div class="field">
+                    <label for="phone">PHONE / WHATSAPP</label>
                     <input type="tel" id="phone" name="phone" placeholder="+62" required>
                 </div>
             </div>
 
-            <!-- Role & Genre -->
-            <div class="row">
-                <div class="col form-group">
-                    <label for="role">Primary Role</label>
+            <div class="form-row">
+                <div class="field">
+                    <label for="role">PRIMARY ROLE</label>
                     <select id="role" name="role" required>
                         <option value="">-- Select Your Role --</option>
                         <option value="solo_vocalist">Solo Vocalist</option>
@@ -91,8 +72,8 @@
                         <option value="band">Band</option>
                     </select>
                 </div>
-                <div class="col form-group">
-                    <label for="genre">Primary Genre</label>
+                <div class="field">
+                    <label for="genre">PRIMARY GENRE</label>
                     <select id="genre" name="genre" required>
                         <option value="">-- Select Your Genre --</option>
                         <option value="pop">Pop</option>
@@ -109,47 +90,41 @@
                 </div>
             </div>
 
-            <!-- Demo Music Link -->
-            <div class="form-group">
-                <label for="demoUrl">Demo Track Link</label>
+            <div class="field">
+                <label for="demoUrl">DEMO TRACK LINK</label>
                 <input type="url" id="demoUrl" name="demoUrl" placeholder="Google Drive / Dropbox / SoundCloud" required>
-                <p class="note">*Please ensure link permissions are set to "Public / Anyone with the link".</p>
+                <span class="field-note">Please ensure link permissions are set to "Public / Anyone with the link".</span>
             </div>
 
-            <!-- Social Media / Portfolio -->
-            <div class="form-group">
-                <label for="socialMedia">Social Media</label>
+            <div class="field">
+                <label for="socialMedia">SOCIAL MEDIA</label>
                 <input type="text" id="socialMedia" name="socialMedia" placeholder="Instagram / Facebook / YouTube">
             </div>
 
-            <!-- Message / Short Bio -->
-            <div class="form-group">
-                <label for="message">Short Bio</label>
+            <div class="field">
+                <label for="message">SHORT BIO</label>
                 <textarea id="message" name="message" rows="4" placeholder="Tell us a little bit about yourself or the song you are submitting..."></textarea>
             </div>
 
-            <!-- Pesan Status Submit -->
             <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
 
-            <!-- 3. BAGIAN TOMBOL SUBMIT TERPISAH DI DALAM/AKHIR FORM -->
-            <div class="button-container">
-                <button type="submit" class="btn-submit" id="submitBtn">Submit Demo</button>
-            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">Submit Demo</button>
         </form>
-    </div>
+    </main>
 
-    <!-- Footer Resmi Label -->
-    <footer style="margin-top: 60px; padding: 25px 0; border-top: 1px solid #1f293d; text-align: center; color: #6b7280; font-size: 0.85rem;">
-        <p style="margin: 0 0 10px 0;">&copy; 2026 Ferwap Music Entertainment. All rights reserved.</p>
-        <div>
-            <a href="https://ferwap.com/privacy" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Privacy Policy</a> |
-            <a href="https://ferwap.com/terms" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Terms of Service</a> |
-            <a href="https://ferwap.com/copyright" style="color: #9ca3af; text-decoration: none; margin: 0 10px;">Copyright</a>
+    <footer class="bottom-bar">
+        <div class="bottom-bar-inner">
+            <p>&copy; 2026 Ferwap Music Entertainment. All Rights Reserved.</p>
+            <nav class="footer-links" aria-label="Legal and Support">
+                <a href="https://ferwap.com/privacy">Privacy Policy</a>
+                <span>|</span>
+                <a href="https://ferwap.com/terms">Terms of Service</a>
+                <span>|</span>
+                <a href="mailto:suport@ferwap.com">Support</a>
+            </nav>
         </div>
     </footer>
-</div>
 
-<!-- Link to External JS -->
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
